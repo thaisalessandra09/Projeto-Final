@@ -20,9 +20,7 @@ public class CadastroAnimal extends javax.swing.JFrame {
      */
     public CadastroAnimal() {
         initComponents();
-         //Configura o tamanho da tela e centraliza
-        this.setSize(550,450);
-        this.setLocationRelativeTo(null);
+        
     }
 
     /**
@@ -117,6 +115,7 @@ public class CadastroAnimal extends javax.swing.JFrame {
     private void cadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cadastrarActionPerformed
         // TODO add your handling code here:
         
+        // pegando asa informações dos campos
         String Especie = especie.getText();
         String Raca = raca.getText();
         int Idade = Integer.parseInt(idade.getValue().toString());

@@ -18,9 +18,7 @@ public class TelaDeInicioAdote extends javax.swing.JFrame {
     public TelaDeInicioAdote() {
         initComponents();
         
-        //Configura o tamanho da tela e centraliza
-        this.setSize(550,450);
-        this.setLocationRelativeTo(null);
+        
     }
 
     /**
@@ -174,8 +172,8 @@ public class TelaDeInicioAdote extends javax.swing.JFrame {
         // TODO add your handling code here:
         
        MinhasAdocoes ma = new MinhasAdocoes();
-ma.setVisible(true);
-dispose();
+       ma.setVisible(true);
+       dispose();
         
     }//GEN-LAST:event_minhasadActionPerformed
 

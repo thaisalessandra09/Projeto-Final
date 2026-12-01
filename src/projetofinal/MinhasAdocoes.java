@@ -22,25 +22,22 @@ public class MinhasAdocoes extends javax.swing.JFrame {
      */
     public MinhasAdocoes() {
         initComponents();
-         //Configura o tamanho da tela e centraliza
-        this.setSize(550,450);
-        this.setLocationRelativeTo(null);
+       
         
+        //receber as informações
         usuario.setText(Login.usuarioLogado);
         nome.setText(Login.nomeLogado);
 
         usuario.setEditable(false);
         nome.setEditable(false);
-
+        //recebe o nome do usuario conectado
         carregarAdocoes(Login.usuarioLogado);
     }
     
     // Construtor que recebe os dados do usuário logado
     public MinhasAdocoes(String UsuarioLogado, String NomeLogado) {
         initComponents();
-         //Configura o tamanho da tela e centraliza
-        this.setSize(550,450);
-        this.setLocationRelativeTo(null);
+      
         
         usuario.setText(UsuarioLogado);
         nome.setText(NomeLogado);
@@ -61,17 +58,18 @@ public class MinhasAdocoes extends javax.swing.JFrame {
                 conn = new Conexao().getConexao();
             }
 
-            String sql = "SELECT a.Especie, a.Raca, ad.Data_Adocao, a.Status_Animal "
+            String sql = "SELECT a.Especie, a.Raca, ad.Data_Adocao, a.Status_Animal " //consultas no BD
                        + "FROM Adocao ad "
                        + "INNER JOIN Animal a ON ad.ID_Animal = a.ID_Animal "
                        + "INNER JOIN Usuario u ON ad.ID_Usuario = u.ID_Usuario "
                        + "WHERE u.Usuario = ? "
                        + "ORDER BY ad.Data_Adocao DESC";
 
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setString(1, UsuarioLogado);
-            ResultSet resultado = ps.executeQuery();
-
+            PreparedStatement ps = conn.prepareStatement(sql); // prepara a consulta
+            ps.setString(1, UsuarioLogado); // substitui o 1 ?
+            ResultSet resultado = ps.executeQuery(); //armazena os resultados e executa a consulta
+            
+            // percorre os resultados encontrados um por um
             while (resultado.next()) {
                 String Animal = resultado.getString("Especie") + " - " + resultado.getString("Raca");
                 
@@ -81,10 +79,12 @@ public class MinhasAdocoes extends javax.swing.JFrame {
                 String DataFormatada = PartesData[2] + "/" + PartesData[1] + "/" + PartesData[0];
                 
                 String Status = resultado.getString("Status_Animal");
-
+                
+                // adciona as informaçoes a tabela
                 Modelo.addRow(new Object[]{Animal, DataFormatada, Status});
             }
 
+          // captura o erro
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Erro ao carregar adoções: " + e.getMessage());
         }

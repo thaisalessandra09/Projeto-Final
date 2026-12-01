@@ -23,9 +23,8 @@ public class AtualizarExcluirAdotante extends javax.swing.JFrame {
      */
     public AtualizarExcluirAdotante() {
         initComponents();
-         //Configura o tamanho da tela e centraliza
-        this.setSize(550,450);
-        this.setLocationRelativeTo(null);
+       
+        //desabilitando os campos
         nomecompleto.setEnabled(false);
         data.setEnabled(false);
         sexo.setEnabled(false);
@@ -273,6 +272,7 @@ public class AtualizarExcluirAdotante extends javax.swing.JFrame {
     private void excluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_excluirActionPerformed
         // TODO add your handling code here:
         
+        //capturando cpf
         String cpf = CPF.getText().trim().replaceAll("[^0-9]", "");
         if (cpf.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Digite o CPF do adotante que deseja excluir!");
@@ -288,15 +288,17 @@ public class AtualizarExcluirAdotante extends javax.swing.JFrame {
         if (confirma != JOptionPane.YES_OPTION) {
             return;
         }
-
+        
+        //abrindo a conexão com o banco de dados e verificando se existe
         try {
             Connection conn = Conexao.getConexao();
             if (conn == null) {
                 conn = new Conexao().getConexao();
             }
 
+            //chamando o procedimento de exclusao de mysql
             CallableStatement cs = conn.prepareCall("{CALL Excluir_Adotante(?)}");
-            cs.setString(1, cpf);
+            cs.setString(1, cpf); //enviando cpf
 
             cs.execute();
             JOptionPane.showMessageDialog(this, "Adotante excluído com sucesso!");
@@ -326,23 +328,27 @@ public class AtualizarExcluirAdotante extends javax.swing.JFrame {
     private void verificarCpfActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_verificarCpfActionPerformed
         // TODO add your handling code here:
         
+        //captura e limpeza do cpf
         String cpfTexto = CPF.getText().trim().replaceAll("[^0-9]", "");
         if (cpfTexto.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Digite o CPF do adotante!");
             return;
         }
 
+        //conecta ao BD
         try {
             Connection conn = Conexao.getConexao();
             if (conn == null) {
                 conn = new Conexao().getConexao();
             }
 
+            //consulta os dados do adotante
             String sql = "SELECT Nome, Data_Nascimento, Sexo, Telefone, Endereco FROM Adotante WHERE CPF = ?";
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, cpfTexto);
             ResultSet resultado = ps.executeQuery();
 
+            //verifica se encontrou o adotante
             if (resultado.next()) {
                 String nomeBanco = resultado.getString("Nome");
                 String dataBanco = resultado.getString("Data_Nascimento"); // Vem como yyyy-MM-dd
@@ -350,9 +356,11 @@ public class AtualizarExcluirAdotante extends javax.swing.JFrame {
                 String telefoneBanco = resultado.getString("Telefone");
                 String enderecoBanco = resultado.getString("Endereco");
 
+                //formatação da data 
                 String[] partesData = dataBanco.split("-");
                 String dataFormatada = partesData[2] + "/" + partesData[1] + "/" + partesData[0];
 
+                //preenchimento dos campos de tela
                 nomecompleto.setText(nomeBanco);
                 data.setText(dataFormatada);
                 sexo.setSelectedItem(sexoBanco);

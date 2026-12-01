@@ -14,9 +14,7 @@ public class TelaDeInicioAdm extends javax.swing.JFrame {
      */
     public TelaDeInicioAdm() {
         initComponents();
-         //Configura o tamanho da tela e centraliza
-        this.setSize(550,450);
-        this.setLocationRelativeTo(null);
+        
     }
 
     /**
@@ -263,7 +261,7 @@ public class TelaDeInicioAdm extends javax.swing.JFrame {
         // TODO add your handling code here:
         AtualizarExcluirAdotante AtExAd = new AtualizarExcluirAdotante();
 
-       AtExAd.setVisible(true);
+        AtExAd.setVisible(true);
         dispose();
     }//GEN-LAST:event_AtualizarExcluirAdotanteActionPerformed
 

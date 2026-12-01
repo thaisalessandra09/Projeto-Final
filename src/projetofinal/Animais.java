@@ -20,9 +20,7 @@ public class Animais extends javax.swing.JFrame {
      */
     public Animais() {
         initComponents();
-         //Configura o tamanho da tela e centraliza
-        this.setSize(550,450);
-        this.setLocationRelativeTo(null);
+        
         carregarTabelaAnimais(); // Carrega os animais do banco assim que a tela abre
     }
 

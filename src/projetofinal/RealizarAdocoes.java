@@ -3,8 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package projetofinal;
-import java.sql.CallableStatement;
-import java.sql.Connection;
+import java.sql.CallableStatement; //erros de BD
+import java.sql.Connection; 
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 /**
@@ -20,9 +20,8 @@ public class RealizarAdocoes extends javax.swing.JFrame {
      */
     public RealizarAdocoes() {
         initComponents();
-         //Configura o tamanho da tela e centraliza
-        this.setSize(550,450);
-        this.setLocationRelativeTo(null);
+        
+        
     }
 
     /**
@@ -265,7 +264,7 @@ public class RealizarAdocoes extends javax.swing.JFrame {
             cs.setString(4, DataBanco);
             cs.setString(5, Observacao);
 
-            cs.execute();
+            cs.execute(); //precedure
             JOptionPane.showMessageDialog(this, "Adoção registrada com sucesso! Status do animal alterado para Adotado.");
 
             // 3. Limpa os campos após salvar

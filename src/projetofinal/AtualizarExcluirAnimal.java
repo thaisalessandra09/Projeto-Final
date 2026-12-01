@@ -25,10 +25,9 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
      */
     public AtualizarExcluirAnimal() {
         initComponents();
-         //Configura o tamanho da tela e centraliza
-        this.setSize(550,450);
-        this.setLocationRelativeTo(null);
         
+        
+        //desabilitando os campos
         especie.setEnabled(false);
         raca.setEnabled(false);
         idade.setEnabled(false);
@@ -171,24 +170,32 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
                 conn = new Conexao().getConexao();
             }
             
-
+            //criando a consulta
             String sql = "SELECT Especie, Raca, Idade, Sexo, Status_Animal FROM Animal WHERE ID_Animal = ?";
+            //preparando a consulta
             PreparedStatement ps = conn.prepareStatement(sql);
+            //informar o id
             ps.setInt(1, idAnimal);
+            //executar a consulta
             ResultSet resultado = ps.executeQuery();
-
+       
+            //verificando se encontra o animal
             if (resultado.next()) {
+                
+                // recuperando as informações do animal
                 String especieBanco = resultado.getString("Especie");
                 String racaBanco = resultado.getString("Raca");
                 int idadeBanco = resultado.getInt("Idade");
                 String sexoBanco = resultado.getString("Sexo");
                 String statusBanco = resultado.getString("Status_Animal");
 
-              especie.setText(especieBanco);
+                // preenchendo os campos
+                especie.setText(especieBanco);
                 raca.setText(racaBanco);
                 idade.setValue(idadeBanco);
                 sexo.setSelectedItem(sexoBanco);
 
+                // verificando o status do animal
                if (statusBanco.equals("Disponivel")) {
                     status.setSelectedItem("Disponível");
                 } else if (statusBanco.equals("Indisponivel")) {
@@ -197,6 +204,7 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
                     status.setSelectedItem("Adotado");
                 }
 
+               // mostrando os dados encontrados
                 JOptionPane.showMessageDialog(this,
                     "Animal encontrado! Campos liberados para edição:\n\n"
                     + "Espécie: " + especieBanco + "\n"
@@ -254,8 +262,11 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
                 conn = new Conexao().getConexao();
             }
 
+            //preparando a exclusao no banco de dados
             CallableStatement cs = conn.prepareCall("{CALL Excluir_Animal(?)}");
+            //informa o id do animal
             cs.setInt(1, idAnimal);
+            //executando a exclusão
             cs.execute();
 
             JOptionPane.showMessageDialog(this, "Animal excluído com sucesso!");
@@ -287,16 +298,20 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
     private void atualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_atualizarActionPerformed
         // TODO add your handling code here:
         
+        //pegando as informações da tela
         String idTexto = id.getText().trim();
         String especieTexto = especie.getText().trim();
         String racaTexto = raca.getText().trim();
         int idadeValor = Integer.parseInt(idade.getValue().toString());
         String sexoTexto = sexo.getSelectedItem().toString();
         String statusTela = status.getSelectedItem().toString();
+        
+        //ajustando o texto do status
         String statusBanco = statusTela
                 .replace("Disponível", "Disponivel")
                 .replace("Indisponível", "Indisponivel");
 
+        //verificando se os campos estão preenchidos
         if (idTexto.isEmpty() || especieTexto.isEmpty() || racaTexto.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Preencha todos os campos obrigatórios!");
             return;
@@ -312,6 +327,7 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
             return;
         }
 
+        //conexao do id e com o BD
         try {
             int idAnimal = Integer.parseInt(idTexto);
             Connection conn = Conexao.getConexao();
@@ -319,7 +335,9 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
                 conn = new Conexao().getConexao();
             }
 
+            //enviando os dados para o mysql
             CallableStatement cs = conn.prepareCall("{CALL Atualizar_Animal(?, ?, ?, ?, ?, ?)}");
+            //preenchendo os 6 parametros
             cs.setInt(1, idAnimal);
             cs.setString(2, especieTexto);
             cs.setString(3, racaTexto);

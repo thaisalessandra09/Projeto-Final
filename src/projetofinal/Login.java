@@ -20,9 +20,7 @@ public class Login extends javax.swing.JFrame {
      */
     public Login() {
         initComponents();
-         //Configura o tamanho da tela e centraliza
-        this.setSize(550,450);
-        this.setLocationRelativeTo(null);
+       
     }
 
     /**
@@ -172,7 +170,8 @@ public class Login extends javax.swing.JFrame {
 
     private void criarcontaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_criarcontaActionPerformed
         // TODO add your handling code here:
-
+        
+        // Entra na tela criarConta e fecha a tela login
         CriarConta criarc = new CriarConta();
 
         criarc.setVisible(true);
@@ -181,10 +180,11 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_criarcontaActionPerformed
 
     private void entrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entrarActionPerformed
-        // TODO add your handling code here:
+        // capturando o usuario e a senha:
         String user = usuario.getText();
         String senhas = new String(senha.getPassword());
-
+        
+        //Verificando se os campos estão vazios
         if (user.isEmpty() || senhas.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this, "Preencha o usuário e a senha!");
             return;
