@@ -59,13 +59,13 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
         idade = new javax.swing.JSpinner();
         status = new javax.swing.JComboBox<>();
         verificarid = new javax.swing.JButton();
-        jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         sexo = new javax.swing.JComboBox<>();
         jLabel8 = new javax.swing.JLabel();
         especie = new javax.swing.JTextField();
         excluir = new javax.swing.JButton();
         Inicio = new javax.swing.JButton();
+        jLabel9 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -75,78 +75,78 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setText("Status:");
-        Especie.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 320, -1, -1));
+        Especie.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 320, -1, -1));
 
         atualizar.setBackground(new java.awt.Color(114, 62, 33));
         atualizar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         atualizar.setForeground(new java.awt.Color(255, 255, 255));
         atualizar.setText("Atualizar");
         atualizar.addActionListener(this::atualizarActionPerformed);
-        Especie.add(atualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 360, 110, 32));
+        Especie.add(atualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 240, 110, 32));
 
         jLabel3.setBackground(new java.awt.Color(114, 62, 33));
-        jLabel3.setFont(new java.awt.Font("Sitka Text", 1, 36)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Poor Richard", 1, 36)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(114, 62, 33));
-        jLabel3.setText("Atualizações de Animais");
-        Especie.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 100, -1, -1));
+        jLabel3.setText("Atualizações de Animais:");
+        Especie.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, -1, -1));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setText("Raça:");
-        Especie.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 230, -1, -1));
+        Especie.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 200, -1, -1));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setText("ID:");
-        Especie.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 150, -1, -1));
+        Especie.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 110, -1, -1));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setText("Idade:");
-        Especie.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 260, -1, -1));
+        Especie.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 240, -1, -1));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setText("Sexo:");
-        Especie.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 290, -1, -1));
-        Especie.add(raca, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 230, 209, -1));
-        Especie.add(id, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 150, 209, -1));
-        Especie.add(idade, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 260, 100, -1));
+        Especie.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 280, -1, -1));
+        Especie.add(raca, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 200, 190, -1));
+        Especie.add(id, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 110, 209, -1));
+        Especie.add(idade, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 240, 90, -1));
 
         status.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Disponível", "Adotado" }));
-        Especie.add(status, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 320, -1, -1));
+        Especie.add(status, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 320, -1, -1));
 
         verificarid.setBackground(new java.awt.Color(114, 62, 33));
-        verificarid.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        verificarid.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         verificarid.setForeground(new java.awt.Color(255, 255, 255));
         verificarid.setText("Verificar ID");
         verificarid.addActionListener(this::verificaridActionPerformed);
-        Especie.add(verificarid, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 140, 110, 32));
-
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        Especie.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 560, 40));
+        Especie.add(verificarid, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 110, 110, -1));
 
         jPanel4.setBackground(new java.awt.Color(114, 62, 33));
-        Especie.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 560, -1));
+        Especie.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 560, -1));
 
         sexo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Macho", "Fêmea" }));
         sexo.addActionListener(this::sexoActionPerformed);
-        Especie.add(sexo, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 290, 100, -1));
+        Especie.add(sexo, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 280, 90, -1));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel8.setText("Espécie:");
-        Especie.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 190, -1, -1));
-        Especie.add(especie, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 190, 209, -1));
+        Especie.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 150, -1, -1));
+        Especie.add(especie, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 150, 180, -1));
 
         excluir.setBackground(new java.awt.Color(114, 62, 33));
         excluir.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         excluir.setForeground(new java.awt.Color(255, 255, 255));
         excluir.setText("Excluir");
         excluir.addActionListener(this::excluirActionPerformed);
-        Especie.add(excluir, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 360, 91, 32));
+        Especie.add(excluir, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 240, 100, 32));
 
-        Inicio.setBackground(new java.awt.Color(114, 62, 33));
-        Inicio.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        Inicio.setForeground(new java.awt.Color(255, 255, 255));
-        Inicio.setText("Tela de Inicio");
+        Inicio.setBackground(new java.awt.Color(248, 230, 219));
+        Inicio.setText("Voltar para tela inicial");
+        Inicio.setBorder(null);
         Inicio.addActionListener(this::InicioActionPerformed);
-        Especie.add(Inicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 360, -1, 30));
+        Especie.add(Inicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 370, 130, 30));
+
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/projetofinal/quatrocacheado.jpg"))); // NOI18N
+        jLabel9.setText("jLabel9");
+        Especie.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 290, -1, -1));
 
         getContentPane().add(Especie, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 550, 450));
 
@@ -405,8 +405,8 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JTextField raca;
     private javax.swing.JComboBox<String> sexo;

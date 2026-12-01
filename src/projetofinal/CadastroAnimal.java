@@ -42,13 +42,12 @@ public class CadastroAnimal extends javax.swing.JFrame {
         especie = new javax.swing.JTextField();
         idade = new javax.swing.JSpinner();
         cadastrar = new javax.swing.JButton();
-        jPanel3 = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
         porte = new javax.swing.JComboBox<>();
         voltarlogin = new javax.swing.JButton();
         jLabel8 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         sexo = new javax.swing.JComboBox<>();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -57,58 +56,55 @@ public class CadastroAnimal extends javax.swing.JFrame {
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel3.setBackground(new java.awt.Color(114, 62, 33));
-        jLabel3.setFont(new java.awt.Font("Sitka Text", 1, 36)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Elephant", 1, 28)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(114, 62, 33));
-        jLabel3.setText("Cadastro de Animais");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 100, -1, -1));
+        jLabel3.setText("Cadastro de Animais:");
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, -1, -1));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setText("Raça:");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 190, -1, -1));
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, -1, -1));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setText("Idade:");
-        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 220, -1, -1));
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, -1, -1));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setText("Porte:");
-        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 260, -1, -1));
-        jPanel1.add(raca, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 190, 209, -1));
-        jPanel1.add(especie, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 160, 209, -1));
-        jPanel1.add(idade, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 220, 100, -1));
+        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, -1, -1));
+        jPanel1.add(raca, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 140, 209, -1));
+        jPanel1.add(especie, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 100, 209, -1));
+        jPanel1.add(idade, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 180, 100, -1));
 
         cadastrar.setBackground(new java.awt.Color(114, 62, 33));
-        cadastrar.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        cadastrar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         cadastrar.setForeground(new java.awt.Color(255, 255, 255));
         cadastrar.setText("Cadastrar");
         cadastrar.addActionListener(this::cadastrarActionPerformed);
-        jPanel1.add(cadastrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 360, 110, 32));
-
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 560, 40));
-
-        jPanel4.setBackground(new java.awt.Color(114, 62, 33));
-        jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 40, 560, -1));
+        jPanel1.add(cadastrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 260, 90, -1));
 
         porte.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pequeno", "Medio", "Grande" }));
-        jPanel1.add(porte, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 260, 100, -1));
+        jPanel1.add(porte, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 220, 100, -1));
 
         voltarlogin.setBackground(new java.awt.Color(248, 230, 219));
         voltarlogin.setText("Voltar para tela inicial");
         voltarlogin.setBorder(null);
         voltarlogin.addActionListener(this::voltarloginActionPerformed);
-        jPanel1.add(voltarlogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 370, -1, -1));
+        jPanel1.add(voltarlogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 40, 130, 20));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel8.setText("Espécie:");
-        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 160, -1, -1));
+        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, -1, -1));
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel10.setText("Sexo:");
-        jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 300, -1, -1));
+        jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, -1, -1));
 
         sexo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Macho", "Fêmea" }));
-        jPanel1.add(sexo, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 300, 100, -1));
+        jPanel1.add(sexo, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 260, 100, -1));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/projetofinal/quatrocacheado.jpg"))); // NOI18N
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 290, -1, -1));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 550, 450));
 
@@ -207,6 +203,7 @@ public class CadastroAnimal extends javax.swing.JFrame {
     private javax.swing.JButton cadastrar;
     private javax.swing.JTextField especie;
     private javax.swing.JSpinner idade;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -215,8 +212,6 @@ public class CadastroAnimal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JComboBox<String> porte;
     private javax.swing.JTextField raca;
     private javax.swing.JComboBox<String> sexo;
