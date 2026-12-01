@@ -22,6 +22,9 @@ public class MinhasAdocoes extends javax.swing.JFrame {
      */
     public MinhasAdocoes() {
         initComponents();
+         //Configura o tamanho da tela e centraliza
+        this.setSize(550,450);
+        this.setLocationRelativeTo(null);
         
         usuario.setText(Login.usuarioLogado);
         nome.setText(Login.nomeLogado);
@@ -35,6 +38,9 @@ public class MinhasAdocoes extends javax.swing.JFrame {
     // Construtor que recebe os dados do usuário logado
     public MinhasAdocoes(String UsuarioLogado, String NomeLogado) {
         initComponents();
+         //Configura o tamanho da tela e centraliza
+        this.setSize(550,450);
+        this.setLocationRelativeTo(null);
         
         usuario.setText(UsuarioLogado);
         nome.setText(NomeLogado);

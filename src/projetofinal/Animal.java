@@ -6,8 +6,8 @@ package projetofinal;
 
 public class Animal {
     
-    String nome ,especie , raca  , sexo , status ;
-    int idade ;
+    private String nome ,especie , raca  , sexo , status ;
+    private int idade ;
 
     public Animal(String especie, String raca, int idade, String sexo, String status) {
         this.especie = especie;

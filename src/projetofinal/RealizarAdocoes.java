@@ -20,6 +20,9 @@ public class RealizarAdocoes extends javax.swing.JFrame {
      */
     public RealizarAdocoes() {
         initComponents();
+         //Configura o tamanho da tela e centraliza
+        this.setSize(550,450);
+        this.setLocationRelativeTo(null);
     }
 
     /**

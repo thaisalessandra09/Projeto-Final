@@ -23,6 +23,9 @@ public class AtualizarExcluirAdotante extends javax.swing.JFrame {
      */
     public AtualizarExcluirAdotante() {
         initComponents();
+         //Configura o tamanho da tela e centraliza
+        this.setSize(550,450);
+        this.setLocationRelativeTo(null);
         nomecompleto.setEnabled(false);
         data.setEnabled(false);
         sexo.setEnabled(false);
@@ -153,7 +156,7 @@ public class AtualizarExcluirAdotante extends javax.swing.JFrame {
                                         .addGap(18, 18, 18)
                                         .addComponent(excluir))
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGap(23, 23, 23)
+                                        .addGap(35, 35, 35)
                                         .addComponent(excluir1, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
                                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE))

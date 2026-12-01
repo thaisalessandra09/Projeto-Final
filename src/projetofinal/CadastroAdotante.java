@@ -21,6 +21,9 @@ public class CadastroAdotante extends javax.swing.JFrame {
      */
     public CadastroAdotante() {
         initComponents();
+         //Configura o tamanho da tela e centraliza
+        this.setSize(550,450);
+        this.setLocationRelativeTo(null);
         
     }
 
@@ -61,6 +64,8 @@ public class CadastroAdotante extends javax.swing.JFrame {
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setText("Nome Completo:");
+
+        nomecompleto.addActionListener(this::nomecompletoActionPerformed);
 
         jLabel3.setBackground(new java.awt.Color(114, 62, 33));
         jLabel3.setFont(new java.awt.Font("Elephant", 1, 27)); // NOI18N
@@ -305,6 +310,10 @@ public class CadastroAdotante extends javax.swing.JFrame {
         TxtEndereco.setText("");
     
     }//GEN-LAST:event_atualizarActionPerformed
+
+    private void nomecompletoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nomecompletoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_nomecompletoActionPerformed
 
     /**
      * @param args the command line arguments

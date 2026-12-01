@@ -57,7 +57,7 @@
                                           <Component id="excluir" min="-2" max="-2" attributes="0"/>
                                       </Group>
                                       <Group type="102" alignment="0" attributes="0">
-                                          <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
+                                          <EmptySpace min="-2" pref="35" max="-2" attributes="0"/>
                                           <Component id="excluir1" min="-2" pref="130" max="-2" attributes="0"/>
                                       </Group>
                                   </Group>

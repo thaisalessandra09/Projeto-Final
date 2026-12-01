@@ -25,6 +25,9 @@ public class AtualizarExcluirAnimal extends javax.swing.JFrame {
      */
     public AtualizarExcluirAnimal() {
         initComponents();
+         //Configura o tamanho da tela e centraliza
+        this.setSize(550,450);
+        this.setLocationRelativeTo(null);
         
         especie.setEnabled(false);
         raca.setEnabled(false);
